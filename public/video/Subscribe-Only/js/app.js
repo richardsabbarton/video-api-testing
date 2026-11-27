@@ -31,8 +31,8 @@ function initializeSession() {
   session.on("streamCreated", (event) => {
     const subscriberOptions = {
       insertMode: "append",
-      width: "100%",
-      height: "100%",
+      width: "640px",
+      height: "380px",
       // preferredResolution: "auto",
     };
     console.log(subscriberOptions);
@@ -41,7 +41,7 @@ function initializeSession() {
     mySubscriberObject.setAttribute("id", "mysubscriber");
     subscriber = session.subscribe(
       event.stream,
-      mySubscriberObject,
+      "subscriber",
       subscriberOptions,
       handleError,
     );
