@@ -1,5 +1,6 @@
 let publisher;
 let subscriber;
+let mySubscriberObject;
 let apiKey;
 let sessionId;
 let token;
@@ -32,11 +33,15 @@ function initializeSession() {
       insertMode: "append",
       width: "100%",
       height: "100%",
+      // preferredResolution: "auto",
     };
+    console.log(subscriberOptions);
     console.log("subscribing");
+    mySubscriberObject = document.createElement("div");
+    mySubscriberObject.setAttribute("id", "mysubscriber");
     subscriber = session.subscribe(
       event.stream,
-      null,
+      mySubscriberObject,
       subscriberOptions,
       handleError,
     );

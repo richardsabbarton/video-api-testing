@@ -43,9 +43,10 @@ function initializeSession() {
       insertMode: "append",
       width: "100%",
       height: "100%",
-      publishVideo: false,
-      publishAudio: false,
     };
+    console.log(subscriberOptions);
+    console.log("subscribing");
+
     timestamps.subscribe = performance.now();
     session.subscribe(
       event.stream,
